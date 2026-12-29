@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Ednatel Reka Internusa | Telecommunications, RF &amp; Engineering Services</title>
+  <style>
+    :root {
+      --primary: #EA580C;
+      --primary-dark: #C2410C;
+      --primary-light: #FFF7ED;
+      --secondary: #1E293B;
+      --dark: #0F172A;
+      --slate: #334155;
+      --muted: #64748B;
+      --bg-light: #F8FAFC;
+      --border: #E2E8F0;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--dark);
+      background-color: var(--white);
+      line-height: 1.65;
+    }
+
+    /* Bilingual Visibility Rules */
+    html[lang="id"] .lang-en {
+      display: none !important;
+    }
+    html[lang="en"] .lang-id {
+      display: none !important;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand svg {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-sub {
+      display: flex;
+      flex-direction: column;
+      border-left: 2px solid var(--border);
+      padding-left: 10px;
+    }
+
+    .brand-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.3);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--secondary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #334155 100%);
+      color: var(--white);
+      padding: 92px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 42px solid rgba(249, 115, 22, 0.14);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.16);
+      color: #FDBA74;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.7rem;
+      line-height: 1.18;
+      font-weight: 800;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: #CBD5E1;
+      max-width: 700px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--white);
+    }
+
+    .btn-whatsapp {
+      background-color: #16A34A;
+      color: var(--white);
+      border: 1px solid #16A34A;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803D;
+    }
+
+    /* General Sections */
+    section {
+      padding: 78px 0;
+    }
+
+    section.bg-light {
+      background-color: var(--bg-light);
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--slate);
+      max-width: 740px;
+      margin-bottom: 40px;
+      font-size: 1.02rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .card-accent {
+      border-top: 4px solid var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    /* About */
+    .legal-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 30px;
+      color: var(--secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Products Tags */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .product-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--secondary);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+    }
+
+    .contact-item {
+      margin-bottom: 18px;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .contact-item span,
+    .contact-item a {
+      color: var(--slate);
+      font-size: 0.98rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: #94A3B8;
+      text-align: center;
+      padding: 30px 24px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .brand-sub {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 24px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2,
+      .grid-3,
+      .product-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container navbar">
+      <a href="#beranda" class="brand">
+        <svg width="168" height="50" viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PT Ednatel Reka Internusa">
+  <defs>
+    <linearGradient id="ednaOrange" x1="12" y1="15" x2="72" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="50%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="ednaGrey" x1="35" y1="15" x2="115" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Orange Crescent -->
+  <circle cx="52" cy="50" r="38" fill="url(#ednaOrange)"/>
+  <!-- Overlapping Metallic Grey Circle -->
+  <circle cx="76" cy="50" r="38" fill="url(#ednaGrey)"/>
+  <!-- Stylized Ednatel Typography -->
+  <text x="58" y="67" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="48" fill="#F97316" letter-spacing="-0.5">Ednatel</text>
+  <!-- Accent Swoosh -->
+  <path d="M54 58 C 78 44, 102 32, 128 18" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+        <div class="brand-sub">
+          <span class="brand-title">PT EDNATEL REKA INTERNUSA</span>
+          <span class="brand-tag">Telecommunications &bull; RF &bull; Engineering</span>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#beranda" onclick="closeMenu()">
+              <span class="lang-id">Beranda</span>
+              <span class="lang-en">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tentang" onclick="closeMenu()">
+              <span class="lang-id">Tentang Kami</span>
+              <span class="lang-en">About Us</span>
+            </a>
+          </li>
+          <li>
+            <a href="#layanan" onclick="closeMenu()">
+              <span class="lang-id">Layanan</span>
+              <span class="lang-en">Services</span>
+            </a>
+          </li>
+          <li>
+            <a href="#produk" onclick="closeMenu()">
+              <span class="lang-id">Produk</span>
+              <span class="lang-en">Products</span>
+            </a>
+          </li>
+          <li>
+            <a href="#keunggulan" onclick="closeMenu()">
+              <span class="lang-id">Keunggulan</span>
+              <span class="lang-en">Why Us</span>
+            </a>
+          </li>
+          <li>
+            <a href="#kontak" onclick="closeMenu()">
+              <span class="lang-id">Kontak</span>
+              <span class="lang-en">Contact</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Language Switcher ID / EN -->
+        <div class="lang-switch" role="group" aria-label="Pilih Bahasa / Language Switcher">
+          <button type="button" class="lang-btn active" id="btn-id" onclick="setLanguage('id')">ID</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('active')">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="beranda">
+    <div class="container">
+      <span class="hero-badge">
+        <span class="lang-id">Telekomunikasi &bull; RF &bull; Layanan Rekayasa (Engineering)</span>
+        <span class="lang-en">Telecommunications &bull; RF &bull; Engineering Services</span>
+      </span>
+      <h1>
+        <span class="lang-id">Solusi Andal untuk Kebutuhan Telekomunikasi Anda</span>
+        <span class="lang-en">Reliable Solutions for Your Telecommunications Needs</span>
+      </h1>
+      <p>
+        <span class="lang-id">
+          PT Ednatel Reka Internusa menyediakan layanan perbaikan, instalasi, pengujian, dan optimalisasi
+          perangkat telekomunikasi serta sistem kelistrikan dengan standar kualitas profesional.
+        </span>
+        <span class="lang-en">
+          PT Ednatel Reka Internusa delivers professional repair, installation, testing, and optimization
+          services for telecommunications equipment and electrical power systems.
+        </span>
+      </p>
+      <div class="hero-actions">
+        <a href="#layanan" class="btn btn-primary">
+          <span class="lang-id">Lihat Layanan Kami</span>
+          <span class="lang-en">Explore Our Services</span>
+        </a>
+        <a href="#kontak" class="btn btn-outline">
+          <span class="lang-id">Hubungi Tim Kami</span>
+          <span class="lang-en">Contact Our Team</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Kami / About Us -->
+  <section id="tentang">
+    <div class="container">
+      <span class="section-tag">
+        <span class="lang-id">Tentang Kami</span>
+        <span class="lang-en">About Us</span>
+      </span>
+      <h2 class="section-title">PT Ednatel Reka Internusa</h2>
+
+      <div class="legal-box">
+        <p class="lang-id">
+          <strong>PT Ednatel Reka Internusa</strong> didirikan pada Oktober 2019 berdasarkan Akta Pendirian Nomor 05
+          tanggal 22 November 2019 yang dibuat oleh Notaris Lily Marini Sari, S.H., Sp.N. Kami berfokus pada penyediaan
+          solusi teknis, perbaikan perangkat RF &amp; telekomunikasi, serta layanan rekayasa kelistrikan yang andal.
+        </p>
+        <p class="lang-en">
+          <strong>PT Ednatel Reka Internusa</strong> was established in October 2019 under Deed of Establishment No. 05
+          dated November 22, 2019, notarized by Lily Marini Sari, S.H., Sp.N. We specialize in delivering reliable
+          technical solutions, RF &amp; telecommunications equipment repair, and electrical engineering services.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Visi Perusahaan</span>
+            <span class="lang-en">Corporate Vision</span>
+          </h3>
+          <p class="lang-id">
+            Menjadi perusahaan independen terkemuka dengan standar pelayanan yang unggul di bidang telekomunikasi dan rekayasa teknis.
+          </p>
+          <p class="lang-en">
+            To become a leading independent company with superior service standards in telecommunications and engineering.
+          </p>
+        </div>
+
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Misi Perusahaan</span>
+            <span class="lang-en">Corporate Mission</span>
+          </h3>
+          <p class="lang-id">
+            Memberikan solusi teknis terbaik, responsif, dan tepat guna untuk memenuhi kebutuhan serta kepuasan pelanggan.
+          </p>
+          <p class="lang-en">
+            To deliver the best, responsive, and effective technical solutions to fulfill customer needs and satisfaction.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan Kami / Our Services -->
+  <section class="bg-light" id="layanan">
+    <div class="container">
+      <span class="section-tag">
+        <span class="lang-id">Layanan Kami</span>
+        <span class="lang-en">Our Services</span>
+      </span>
+      <h2 class="section-title">
+        <span class="lang-id">Layanan Teknis &amp; Rekayasa Profesional</span>
+        <span class="lang-en">Professional Technical &amp; Engineering Services</span>
+      </h2>
+      <p class="section-desc">
+        <span class="lang-id">Dukungan teknis menyeluruh untuk infrastruktur telekomunikasi, perangkat frekuensi radio (RF), instrumen ukur, dan sistem kelistrikan.</span>
+        <span class="lang-en">Comprehensive technical support for telecommunications infrastructure, radio frequency (RF) devices, measuring instruments, and electrical systems.</span>
+      </p>
+
+      <div class="grid-3">
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Perbaikan Perangkat Keras &amp; Lunak</span>
+            <span class="lang-en">Hardware &amp; Software Repair</span>
+          </h3>
+          <p class="lang-id">
+            Perbaikan <em>High Power Amplifier</em>, <em>Low Noise Amplifier</em>, <em>Up/Down Converter</em>,
+            <em>Transceiver/ODU</em>, <em>Fusion Splicer</em>, OTDR, radio <em>wireless</em> 2.4/5.8 GHz, dan <em>router</em>.
+          </p>
+          <p class="lang-en">
+            Repair of High Power Amplifiers, Low Noise Amplifiers, Up/Down Converters, Transceivers/ODU,
+            Fusion Splicers, OTDR, 2.4/5.8 GHz wireless radios, and routers.
+          </p>
+        </div>
+
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Instalasi &amp; Uji Komisioning</span>
+            <span class="lang-en">Installation &amp; Test Commissioning</span>
+          </h3>
+          <p class="lang-id">
+            Pemasangan dan pengujian VSAT, CCTV, <em>video conferencing</em>, <em>wireless</em> LAN, BTS seluler,
+            <em>rectifier</em>, dan sistem baterai cadangan.
+          </p>
+          <p class="lang-en">
+            Installation and commissioning of VSAT, CCTV, video conferencing, wireless LAN, cellular BTS,
+            rectifiers, and backup battery systems.
+          </p>
+        </div>
+
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Pemantauan &amp; Kalibrasi Instrumen</span>
+            <span class="lang-en">Instrument Monitoring &amp; Testing</span>
+          </h3>
+          <p class="lang-id">
+            Pengujian dan pemantauan perangkat ukur presisi seperti <em>Spectrum Analyzer</em>,
+            <em>Signal Generator</em>, dan <em>Power Meter</em>.
+          </p>
+          <p class="lang-en">
+            Testing and monitoring of precision measuring instruments including Spectrum Analyzers,
+            Signal Generators, and Power Meters.
+          </p>
+        </div>
+
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Layanan RF &amp; Optimalisasi Jaringan</span>
+            <span class="lang-en">RF Services &amp; Network Optimization</span>
+          </h3>
+          <p class="lang-id">
+            Survei lokasi (<em>Site Survey / LOS Survey</em>), pemindaian frekuensi (<em>Frequency Scanning</em>),
+            survei interferensi RF, dan modifikasi antena RF.
+          </p>
+          <p class="lang-en">
+            Site Surveys / Line-of-Sight (LOS) Surveys, Frequency Scanning, RF interference site surveys,
+            and RF antenna modifications.
+          </p>
+        </div>
+
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Komponen RF &amp; Catu Daya</span>
+            <span class="lang-en">RF &amp; Power Supply Components</span>
+          </h3>
+          <p class="lang-id">
+            Penyediaan komponen spesialis meliputi IC, MMIC, transistor <em>amplifier</em>, dioda, GaAs FET,
+            MOSFET, <em>amplifier</em>, dan <em>driver amplifier</em>.
+          </p>
+          <p class="lang-en">
+            Supply of specialized components including ICs, MMICs, amplifier transistors, diodes, GaAs FETs,
+            MOSFETs, amplifiers, and driver amplifiers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produk & Kapabilitas / Products & Capabilities -->
+  <section id="produk">
+    <div class="container">
+      <span class="section-tag">
+        <span class="lang-id">Produk &amp; Kapabilitas</span>
+        <span class="lang-en">Products &amp; Capabilities</span>
+      </span>
+      <h2 class="section-title">
+        <span class="lang-id">Kategori Perangkat yang Kami Tangani</span>
+        <span class="lang-en">Equipment Categories We Handle</span>
+      </h2>
+      <p class="section-desc">
+        <span class="lang-id">Kategori perangkat telekomunikasi, jaringan, dan kelistrikan yang kami tangani serta sediakan. Hubungi tim Ednatel untuk konfirmasi ketersediaan stok dan spesifikasi.</span>
+        <span class="lang-en">Telecommunications, networking, and power equipment categories we service and supply. Contact the Ednatel team to confirm stock availability and specifications.</span>
+      </p>
+
+      <div class="product-grid">
+        <div class="product-item">VSAT &amp; Satellite Systems</div>
+        <div class="product-item">RF Power Amplifiers (HPA / LNA)</div>
+        <div class="product-item">Up / Down Converters &amp; ODU</div>
+        <div class="product-item">Cellular BTS &amp; Radio Links</div>
+        <div class="product-item">Wireless LAN &amp; Enterprise Routers</div>
+        <div class="product-item">Fiber Optic Tools (Splicer &amp; OTDR)</div>
+        <div class="product-item">Rectifiers &amp; Industrial Batteries</div>
+        <div class="product-item">CCTV &amp; Video Conferencing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan Kami / Why Us -->
+  <section class="bg-light" id="keunggulan">
+    <div class="container">
+      <span class="section-tag">
+        <span class="lang-id">Keunggulan Kami</span>
+        <span class="lang-en">Why Choose Us</span>
+      </span>
+      <h2 class="section-title">
+        <span class="lang-id">Mengapa Memilih PT Ednatel Reka Internusa?</span>
+        <span class="lang-en">Why Partner with PT Ednatel Reka Internusa?</span>
+      </h2>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>
+            <span class="lang-id">Standar Kualitas Tinggi</span>
+            <span class="lang-en">High Quality Standards</span>
+          </h3>
+          <p class="lang-id">
+            Berkomitmen menjaga mutu operasional serta ketepatan waktu dalam setiap pengiriman produk dan penyelesaian layanan teknis.
+          </p>
+          <p class="lang-en">
+            Committed to maintaining operational quality and punctuality in every product delivery and technical service execution.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span class="lang-id">Basis Data Terintegrasi</span>
+            <span class="lang-en">Integrated Database</span>
+          </h3>
+          <p class="lang-id">
+            Didukung pengembangan sistem manajemen jaringan (<em>Network Management System</em>) dengan basis data yang terstruktur.
+          </p>
+          <p class="lang-en">
+            Backed by Network Management System development featuring a structured and integrated database.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span class="lang-id">Tenaga Ahli Berpengalaman</span>
+            <span class="lang-en">Experienced Specialists</span>
+          </h3>
+          <p class="lang-id">
+            Ditangani langsung oleh tim teknisi dan insinyur profesional yang berpengalaman luas di bidang telekomunikasi dan RF.
+          </p>
+          <p class="lang-en">
+            Handled directly by seasoned engineers and technicians with extensive expertise in telecommunications and RF systems.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span class="lang-id">Manajemen Layanan Responsif</span>
+            <span class="lang-en">Responsive Service Management</span>
+          </h3>
+          <p class="lang-id">
+            Respons cepat untuk kebutuhan logistik pengiriman, perbaikan unit, instalasi di lokasi, hingga pembongkaran perangkat.
+          </p>
+          <p class="lang-en">
+            Rapid response for equipment delivery, unit repair, on-site installation, and dismantling requirements.
+          </p>
+        </div>
+
+        <div class="card" style="grid-column: span 2;">
+          <h3>
+            <span class="lang-id">Kapabilitas Solusi Menyeluruh</span>
+            <span class="lang-en">End-to-End Solution Capability</span>
+          </h3>
+          <p class="lang-id">
+            Menyediakan solusi kustom untuk perangkat kelistrikan dan telekomunikasi, mulai dari perbaikan modul hingga instalasi
+            dan uji komisioning VSAT, <em>radio link</em>, BTS, WLAN, CCTV, dan sistem serat optik, didukung kemitraan lokal
+            untuk layanan yang cepat dan efisien.
+          </p>
+          <p class="lang-en">
+            Providing customized solutions for electrical and telecommunications equipment, ranging from module-level repairs to
+            installation and commissioning of VSAT, radio links, BTS, WLAN, CCTV, and fiber optic systems, supported by local
+            partnerships for fast and efficient execution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak Kami / Contact Us -->
+  <section id="kontak">
+    <div class="container">
+      <span class="section-tag">
+        <span class="lang-id">Kontak Kami</span>
+        <span class="lang-en">Contact Us</span>
+      </span>
+      <h2 class="section-title">
+        <span class="lang-id">Hubungi Tim Ednatel</span>
+        <span class="lang-en">Get in Touch with Ednatel</span>
+      </h2>
+      <p class="section-desc">
+        <span class="lang-id">Konsultasikan kebutuhan perbaikan perangkat, instalasi jaringan, maupun pengadaan komponen bersama tim teknis kami.</span>
+        <span class="lang-en">Consult your equipment repair, network installation, or component procurement needs with our technical team.</span>
+      </p>
+
+      <div class="contact-grid">
+        <div class="card card-accent">
+          <h3>
+            <span class="lang-id">Informasi Kontak Perusahaan</span>
+            <span class="lang-en">Corporate Contact Information</span>
+          </h3>
+          <div class="contact-item">
+            <strong>
+              <span class="lang-id">Telepon / WhatsApp</span>
+              <span class="lang-en">Phone / WhatsApp</span>
+            </strong>
+            <a href="https://wa.me/6285221683848" target="_blank" rel="noopener">0852-2168-3848</a>
+          </div>
+          <div class="contact-item">
+            <strong>Email</strong>
+            <a href="mailto:ednatelrekainternusa@gmail.com">ednatelrekainternusa@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="card card-accent" style="display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+          <h3>
+            <span class="lang-id">Layanan Cepat</span>
+            <span class="lang-en">Quick Inquiry</span>
+          </h3>
+          <a href="https://wa.me/6285221683848" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <span class="lang-id">Chat WhatsApp Sekarang</span>
+            <span class="lang-en">Chat via WhatsApp</span>
+          </a>
+          <a href="mailto:ednatelrekainternusa@gmail.com" class="btn btn-primary">
+            <span class="lang-id">Kirim Email Resmi</span>
+            <span class="lang-en">Send Official Email</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>PT EDNATEL REKA INTERNUSA</strong> &mdash; Telecommunications, RF &amp; Engineering Services</p>
+      <p style="margin-top: 6px; font-size: 0.82rem;">
+        <span class="lang-id">&copy; PT Ednatel Reka Internusa. Seluruh hak cipta dilindungi.</span>
+        <span class="lang-en">&copy; PT Ednatel Reka Internusa. All rights reserved.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function setLanguage(lang) {
+      document.documentElement.setAttribute('lang', lang);
+      document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    function closeMenu() {
+      document.getElementById('navLinks').classList.remove('active');
+    }
+  </script>
+
+</body>
+</html>
